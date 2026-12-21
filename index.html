@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Он жил в согласии с природой — Литературно-экологическая встреча · Кимовская детская библиотека</title>
+  <meta name="description" content="Литературно-экологическая онлайн-викторина к 135-летию со дня рождения И.С. Соколова-Микитова от Кимовской детской библиотеки." />
+  <style>
+    :root {
+      --bg: #F9FBF5;
+      --bg-soft: #EEF5EC;
+      --card: #FFFFFF;
+      --forest: #1E4D3B;
+      --forest-mid: #2C6B52;
+      --forest-light: #E6F2EB;
+      --gold: #C5902E;
+      --gold-soft: #FDF6E5;
+      --gold-border: #E8CF96;
+      --sky: #E7F3F7;
+      --ink: #1C2E26;
+      --muted: #52695E;
+      --ok: #1F7A4D;
+      --ok-bg: #E7F6EE;
+      --warn: #B85C38;
+      --warn-bg: #FDF0EA;
+      --shadow: 0 12px 32px rgba(30, 77, 59, 0.09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(197, 144, 46, 0.11), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(44, 107, 82, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(197, 144, 46, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--forest-light);
+      border: 1px solid rgba(30, 77, 59, 0.16);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 77, 59, 0.2);
+      background: var(--card);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .sound-btn:hover { background: var(--forest-light); }
+    .sound-btn:active { transform: scale(0.97); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(30, 77, 59, 0.11);
+      padding: 28px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--forest), var(--forest-mid), var(--gold));
+    }
+
+    .screen { display: none; animation: fadeIn 0.28s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Start Screen */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #8A5E14;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 4.2vw, 40px);
+      line-height: 1.15;
+      color: var(--forest);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(155deg, #F1F8F2 0%, #FDF8EB 100%);
+      border: 1px solid rgba(30, 77, 59, 0.12);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    .rubrics-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 20px 0 10px;
+    }
+
+    .rubrics-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .rubric-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(30, 77, 59, 0.11);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .mode-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      text-align: center;
+      min-height: 54px;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(30, 77, 59, 0.24);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 24px rgba(30, 77, 59, 0.32); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D29D38 0%, #B77F1F 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(197, 144, 46, 0.26);
+    }
+    .btn-gold:hover { box-shadow: 0 10px 24px rgba(197, 144, 46, 0.34); transform: translateY(-1px); }
+
+    .btn-soft {
+      background: var(--forest-light);
+      color: var(--forest);
+      border: 1px solid rgba(30, 77, 59, 0.18);
+    }
+    .btn-soft:hover { background: #D9ECE1; }
+
+    .btn-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .info-strip {
+      margin-top: 18px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: #F6FAF4;
+      border: 1px dashed rgba(30, 77, 59, 0.22);
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Quiz Screen */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--forest-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .rubric-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8A5E14;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+      background: #F2F8F4;
+      border: 1px solid rgba(30, 77, 59, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hint-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: #875B12;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .hint-btn:hover:not(:disabled) { background: #F9E9C2; }
+    .hint-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #E6EFE9;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--forest), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(20px, 2.8vw, 26px);
+      line-height: 1.32;
+      color: var(--forest);
+      margin: 0 0 20px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 2px solid rgba(30, 77, 59, 0.15);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, opacity 0.2s ease;
+      min-height: 60px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--forest-mid);
+      background: #F5FAF6;
+      transform: translateY(-1px);
+    }
+
+    .opt-letter {
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--forest-light);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .opt-btn.eliminated {
+      opacity: 0.28;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #134E31;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+      color: #7D361C;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--warn);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok {
+      background: var(--ok-bg);
+      border: 1px solid rgba(31, 122, 77, 0.28);
+      color: #154A30;
+    }
+    .feedback-box.warn {
+      background: var(--warn-bg);
+      border: 1px solid rgba(184, 92, 56, 0.28);
+      color: #6B2E17;
+    }
+
+    .feedback-head {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .feedback-fact {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.48;
+    }
+
+    .next-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Result & Diploma Screen */
+    .result-banner {
+      text-align: center;
+      padding: 10px 8px 18px;
+    }
+
+    .result-stars {
+      font-size: 34px;
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      color: var(--forest);
+      margin: 0 0 8px;
+    }
+
+    .result-score {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #845910;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .result-desc {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .diploma-panel {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #F6FAF5;
+      border: 1px solid rgba(30, 77, 59, 0.14);
+    }
+
+    .diploma-panel h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      color: var(--forest);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(30, 77, 59, 0.22);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(30, 77, 59, 0.12);
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 77, 59, 0.18);
+      box-shadow: 0 8px 22px rgba(30, 77, 59, 0.12);
+      background: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    #diplomaCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diploma-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .iphone-tip {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @media (max-width: 720px) {
+      .app-wrap { padding: 12px 12px 30px; }
+      .card { padding: 20px 16px; border-radius: 18px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+      .hero-art { padding: 12px; }
+      .hero-art svg { max-width: 175px; }
+      .mode-actions { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .next-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-wrap">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3C7.5 6 5 10 5 14.2C5 17.8 8 20.5 12 20.5C16 20.5 19 17.8 19 14.2C19 10 16.5 6 12 3Z" fill="#2C6B52" opacity="0.22" stroke="#1E4D3B" stroke-width="1.8"/>
+          <path d="M12 6V21M12 12L15.5 9.5M12 15L8.5 12.5" stroke="#1E4D3B" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Кимовская детская библиотека
+      </div>
+      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Звук вкл.</span>
+      </button>
+    </header>
+
+    <main class="card">
+      <!-- START SCREEN -->
+      <section id="screenStart" class="screen active">
+        <div class="hero-grid">
+          <div>
+            <div class="date-badge">🌿 29 мая · 135 лет со дня рождения</div>
+            <h1>Он жил в согласии с природой</h1>
+            <p class="hero-sub">
+              Литературно-экологическая онлайн-встреча, посвящённая замечательному русскому писателю-натуралисту
+              <strong>Ивану Сергеевичу Соколову-Микитову</strong> (1892–1975).
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="130" cy="110" r="94" fill="#E9F4EC"/>
+              <circle cx="130" cy="110" r="78" fill="#FFFFFF" stroke="#D5E7DA" stroke-width="2"/>
+              <!-- Sun -->
+              <circle cx="182" cy="60" r="17" fill="#F4CF7B" opacity="0.85"/>
+              <!-- Pine & birch silhouettes -->
+              <path d="M78 134L98 94L118 134H78Z" fill="#2C6B52"/>
+              <path d="M84 114L98 84L112 114H84Z" fill="#1E4D3B"/>
+              <rect x="95" y="134" width="6" height="16" rx="2" fill="#7A5230"/>
+              <path d="M148 136L166 102L184 136H148Z" fill="#3F8667"/>
+              <rect x="163" y="136" width="6" height="14" rx="2" fill="#7A5230"/>
+              <!-- Open book -->
+              <path d="M66 146C88 138 112 141 130 152C148 141 172 138 194 146V180C172 172 148 175 130 186C112 175 88 172 66 180V146Z" fill="#FFFDF7" stroke="#1E4D3B" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M130 152V186" stroke="#1E4D3B" stroke-width="2.5"/>
+              <path d="M80 156C95 153 108 155 119 160M80 166C95 163 108 165 119 170" stroke="#C5902E" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M180 156C165 153 152 155 141 160M180 166C165 163 152 165 141 170" stroke="#C5902E" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Sprouting golden oak leaf & bird -->
+              <path d="M130 150C130 120 132 95 138 72" stroke="#1E4D3B" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M133 118C115 112 108 98 114 88C125 90 134 102 133 118Z" fill="#599E7B" stroke="#1E4D3B" stroke-width="2"/>
+              <path d="M136 100C152 94 160 80 155 70C144 72 136 85 136 100Z" fill="#E3B14B" stroke="#8C6016" stroke-width="2"/>
+              <!-- Little forest bird -->
+              <ellipse cx="118" cy="68" rx="13" ry="9" fill="#C5902E"/>
+              <circle cx="129" cy="64" r="6.5" fill="#C5902E"/>
+              <path d="M135 64L141 66L135 68Z" fill="#1E4D3B"/>
+              <circle cx="131" cy="63" r="1.4" fill="#FFFFFF"/>
+              <path d="M105 68L96 63L101 72Z" fill="#9A6B19"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="rubrics-title">5 рубрик нашей встречи</div>
+        <div class="rubrics-grid">
+          <span class="rubric-chip">🌱 Детство и путь к книгам</span>
+          <span class="rubric-chip">⚓ Путешественник и моряк</span>
+          <span class="rubric-chip">📖 В мире сказок и рассказов</span>
+          <span class="rubric-chip">🍂 Лесные загадки и времена года</span>
+          <span class="rubric-chip">🏡 Домик в Карачарове</span>
+        </div>
+
+        <div class="mode-actions">
+          <button type="button" class="btn btn-primary" id="btnFullMode">
+            <div>
+              Вся встреча
+              <span class="btn-sub">20 вопросов · все 5 рубрик</span>
+            </div>
+          </button>
+          <button type="button" class="btn btn-gold" id="btnQuickMode">
+            <div>
+              Быстрая игра
+              <span class="btn-sub">10 случайных вопросов</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="info-strip">
+          <span>🏆</span>
+          <span>
+            В игре есть подсказка <strong>«50/50»</strong> (3 раза за игру), добрые факты после каждого ответа
+            и именная <strong>Грамота участника</strong> от Кимовской детской библиотеки в финале!
+          </span>
+        </div>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section id="screenQuiz" class="screen">
+        <div class="hud">
+          <div class="hud-left">
+            <span class="q-counter" id="qCounter">Вопрос 1 из 20</span>
+            <span class="rubric-badge" id="rubricBadge">Рубрика</span>
+          </div>
+          <div class="hud-right">
+            <span class="score-pill" id="scorePill">⭐ 0</span>
+            <button type="button" class="hint-btn" id="hintBtn">💡 50/50 (3)</button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="feedback-box" id="feedbackBox" role="status" aria-live="polite">
+          <div class="feedback-head" id="feedbackHead"></div>
+          <p class="feedback-fact" id="feedbackFact"></p>
+        </div>
+
+        <div class="next-row">
+          <button type="button" class="btn btn-primary" id="nextBtn" style="display:none;">
+            Следующий вопрос →
+          </button>
+        </div>
+      </section>
+
+      <!-- RESULT SCREEN -->
+      <section id="screenResult" class="screen">
+        <div class="result-banner">
+          <div class="result-stars" id="resultStars">🌿⭐🌿</div>
+          <h2 class="result-title" id="resultRank">Хранитель русского леса</h2>
+          <div class="result-score" id="resultScore">Результат: 0 из 20</div>
+          <p class="result-desc" id="resultDesc"></p>
+        </div>
+
+        <div class="diploma-panel">
+          <h2>🎓 Именная Грамота участника</h2>
+          <div class="form-row">
+            <input type="text" id="participantName" class="input-field" maxlength="44" placeholder="Имя и фамилия участника (например, Анна Петрова)" />
+            <input type="text" id="participantClass" class="input-field" maxlength="32" placeholder="Класс или семья (необязательно)" />
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="diplomaCanvas" width="1600" height="1130"></canvas>
+          </div>
+
+          <div class="diploma-actions">
+            <button type="button" class="btn btn-primary" id="downloadDiplomaBtn">⬇️ Скачать грамоту (PNG)</button>
+            <button type="button" class="btn btn-soft" id="playAgainBtn">🔄 Сыграть ещё раз</button>
+          </div>
+          <div class="iphone-tip">
+            📱 На iPhone: нажмите «Скачать грамоту (PNG)», затем «Загрузить» — файл сохранится в «Файлы» (его легко отправить в «Фото» через кнопку «Поделиться»).
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Кимовская детская библиотека · К 135-летию И.С. Соколова-Микитова (29 мая)
+    </footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // 1. Детство и путь к книгам
+      {
+        rubric: "🌱 Детство и путь к книгам",
+        q: "Когда родился замечательный русский писатель Иван Сергеевич Соколов-Микитов?",
+        options: [
+          "29 мая 1892 года",
+          "1 сентября 1900 года",
+          "15 апреля 1880 года",
+          "10 июня 1912 года"
+        ],
+        answer: 0,
+        fact: "Иван Сергеевич родился 29 мая (17 мая по старому стилю) 1892 года — в 2027 году отмечается 135 лет со дня его рождения!"
+      },
+      {
+        rubric: "🌱 Детство и путь к книгам",
+        q: "В какой губернии, в урочище Осеки, родился будущий писатель?",
+        options: [
+          "В Калужской губернии",
+          "В Вологодской губернии",
+          "В Архангельской губернии",
+          "В Иркутской губернии"
+        ],
+        answer: 0,
+        fact: "Писатель родился в урочище Осеки Калужской губернии, а в 1895 году его семья переехала на родину отца — в село Кислово на Смоленщине."
+      },
+      {
+        rubric: "🌱 Детство и путь к книгам",
+        q: "Кем работал отец писателя, Сергей Никитич Соколов, благодаря чему маленький Ваня с детства полюбил лес?",
+        options: [
+          "Управляющим лесными угодьями",
+          "Машинистом паровоза",
+          "Капитаном речного парохода",
+          "Учителем музыки"
+        ],
+        answer: 0,
+        fact: "Отец писателя управлял лесными угодьями, поэтому с самых ранних лет Ваня гулял по лесам, учился беречь природу и различать голоса зверей и птиц."
+      },
+      {
+        rubric: "🌱 Детство и путь к книгам",
+        q: "Как называлось самое первое произведение И.С. Соколова-Микитова, написанное в 1910 году в Санкт-Петербурге?",
+        options: [
+          "Сказка «Соль земли»",
+          "Повесть «Снежная королева»",
+          "Стихотворение «Белая берёза»",
+          "Рассказ «Старый маяк»"
+        ],
+        answer: 0,
+        fact: "В 1910 году в Санкт-Петербурге молодой Иван Соколов-Микитов написал своё первое произведение — сказку «Соль земли», с которой начался его путь в литературе."
+      },
+
+      // 2. Путешественник и моряк
+      {
+        rubric: "⚓ Путешественник и моряк",
+        q: "Кем записался Иван Соколов-Микитов на торговое судно «Омск» в 1919 году?",
+        options: [
+          "Матросом",
+          "Поваром-коком",
+          "Художником-оформителем",
+          "Смотрителем маяка"
+        ],
+        answer: 0,
+        fact: "Писатель очень любил море: ещё раньше он плавал на торговом судне по портовым городам Европы и Африки, а в 1919 году записался матросом на судно «Омск»."
+      },
+      {
+        rubric: "⚓ Путешественник и моряк",
+        q: "На каком знаменитом ледоколе И.С. Соколов-Микитов участвовал в арктических экспедициях под руководством Отто Шмидта?",
+        options: [
+          "На ледоколе «Георгий Седов»",
+          "На паруснике «Крузенштерн»",
+          "На теплоходе «Волга»",
+          "На шхуне «Надежда»"
+        ],
+        answer: 0,
+        fact: "На ледоколе «Георгий Седов» под руководством Отто Шмидта писатель побывал в Северном Ледовитом океане, на Земле Франца-Иосифа и Северной Земле."
+      },
+      {
+        rubric: "⚓ Путешественник и моряк",
+        q: "Какой ледокол помогала спасать арктическая экспедиция, в которой писатель участвовал как корреспондент газеты «Известия»?",
+        options: [
+          "Ледокол «Малыгин»",
+          "Корабль «Аврора»",
+          "Пароход «Ласточка»",
+          "Бриг «Меркурий»"
+        ],
+        answer: 0,
+        fact: "Как специальный корреспондент газеты «Известия» Иван Сергеевич отправился в арктическую экспедицию по спасению ледокола «Малыгин»."
+      },
+      {
+        rubric: "⚓ Путешественник и моряк",
+        q: "Какой географический объект на Новой Земле в Баренцевом море назвали в честь писателя в 1930 году?",
+        options: [
+          "Бухту Микитова",
+          "Гору Соколова",
+          "Реку Сказочную",
+          "Остров Листопадничка"
+        ],
+        answer: 0,
+        fact: "В 1930 году экипаж ледокольного парохода «Литке» назвал в честь участника экспедиции бухту Микитова на Новой Земле в Баренцевом море!"
+      },
+
+      // 3. В мире сказок и рассказов
+      {
+        rubric: "📖 В мире сказок и рассказов",
+        q: "Кто главный герой доброй сказки И.С. Соколова-Микитова «Листопадничек» (1955)?",
+        options: [
+          "Осенний зайчонок",
+          "Маленький лисёнок",
+          "Весёлый бельчонок",
+          "Любопытный ёжик"
+        ],
+        answer: 0,
+        fact: "Сказка «Листопадничек» рассказывает о маленьком осеннем зайчонке и его удивительных встречах с лесными жителями, которые готовятся к зиме."
+      },
+      {
+        rubric: "📖 В мире сказок и рассказов",
+        q: "Какая киностудия в 1977 году выпустила детский мультфильм по сказке «Листопадничек»?",
+        options: [
+          "«Беларусьфильм»",
+          "«Мосфильм»",
+          "«Ленфильм»",
+          "«Свердловская киностудия»"
+        ],
+        answer: 0,
+        fact: "В 1977 году киностудия «Беларусьфильм» подарила ребятам тёплый и уютный мультфильм «Листопадничек» по сказке Ивана Соколова-Микитова."
+      },
+      {
+        rubric: "📖 В мире сказок и рассказов",
+        q: "Какая книга И.С. Соколова-Микитова (1934) рассказывает о его морских плаваниях и дальних странах?",
+        options: [
+          "«Пути кораблей»",
+          "«Сказки старого трамвая»",
+          "«Тайна подземного города»",
+          "«Волшебный велосипед»"
+        ],
+        answer: 0,
+        fact: "Морские путешествия вдохновили писателя на книги «Морской ветер» (1927), «Заморские рассказы» (1930–1931) и «Пути кораблей» (1934)."
+      },
+      {
+        rubric: "📖 В мире сказок и рассказов",
+        q: "Как называется книга И.С. Соколова-Микитова 1962 года, в названии которой слышатся живые голоса природы?",
+        options: [
+          "«Звуки земли»",
+          "«Шум большого вокзала»",
+          "«Песни каменного замка»",
+          "«Музыка городских трамваев»"
+        ],
+        answer: 0,
+        fact: "Книга «Звуки земли» вышла в 1962 году — в ней писатель с огромной любовью передал шелест листьев, пение птиц и дыхание родного леса."
+      },
+
+      // 4. Лесные загадки и времена года
+      {
+        rubric: "🍂 Лесные загадки и времена года",
+        q: "Почему осенних зайчат в народе и в сказке Соколова-Микитова называют «листопадничками»?",
+        options: [
+          "Они рождаются осенью, когда с деревьев опадают листья",
+          "Они собирают коллекции из сухих листьев",
+          "Их шубка всегда ярко-золотого цвета",
+          "Они спят всю зиму под кучей осенних листьев"
+        ],
+        answer: 0,
+        fact: "Осенью, когда с деревьев начинает сыпаться золотая листва, у зайчихи появляются малыши — за это время года их и прозвали листопадничками."
+      },
+      {
+        rubric: "🍂 Лесные загадки и времена года",
+        q: "В сказке «Листопадничек» зайчонок встречает лесных строителей, которые возводят у реки тёплые хатки и запруды. Кто это?",
+        options: [
+          "Бобры",
+          "Белки",
+          "Лоси",
+          "Лисы"
+        ],
+        answer: 0,
+        fact: "Трудолюбивые бобры строят у воды уютные хатки и заранее запасают ветки на зиму — зайчонок-листопадничек знакомится с их дружной семьёй."
+      },
+      {
+        rubric: "🍂 Лесные загадки и времена года",
+        q: "Какое название носит книга И.С. Соколова-Микитова о перелётных птицах, вышедшая в 1936 году?",
+        options: [
+          "«Летят лебеди»",
+          "«Плывут пингвины»",
+          "«Спорят попугаи»",
+          "«Танцуют фламинго»"
+        ],
+        answer: 0,
+        fact: "Книга «Летят лебеди» (1936) полна восхищения красотой северных просторов, перелётных птиц и смены времён года."
+      },
+      {
+        rubric: "🍂 Лесные загадки и времена года",
+        q: "Какая книга писателя (1949) своим названием приглашает читателей на большую прогулку по дикой природе?",
+        options: [
+          "«По лесам и горам»",
+          "«По улицам и площадям»",
+          "«По музеям и театрам»",
+          "«По станциям метро»"
+        ],
+        answer: 0,
+        fact: "Сборник «По лесам и горам» (1949) объединил живые очерки и рассказы о лесных тропах, горных реках и добром отношении ко всему живому."
+      },
+
+      // 5. Домик в Карачарове и добрые традиции
+      {
+        rubric: "🏡 Домик в Карачарове",
+        q: "В каком селе Конаковского района Тверской (ранее Калининской) области писатель с 1952 года жил в доме, который построил своими руками?",
+        options: [
+          "В селе Карачарово",
+          "В селе Бородино",
+          "В селе Михайловское",
+          "В селе Ясная Поляна"
+        ],
+        answer: 0,
+        fact: "С лета 1952 года Иван Сергеевич жил в собственноручно построенном домике в селе Карачарово на берегу Иваньковского водохранилища и написал там большую часть своих книг."
+      },
+      {
+        rubric: "🏡 Домик в Карачарове",
+        q: "Как называется книга 1968 года, которую И.С. Соколов-Микитов посвятил наблюдениям в своём любимом волжском домике?",
+        options: [
+          "«Карачаровские записи»",
+          "«Московский дневник»",
+          "«Записки звездочёта»",
+          "«Тетрадь путешественника во времени»"
+        ],
+        answer: 0,
+        fact: "«Карачаровские записи» (1968) — тёплая книга заметок о родной природе, временах года и встречах с друзьями-писателями и художниками."
+      },
+      {
+        rubric: "🏡 Домик в Карачарове",
+        q: "Кто из знаменитых писателей-натуралистов часто приезжал в гости к Соколову-Микитову, когда он жил в Гатчине?",
+        options: [
+          "Виталий Бианки",
+          "Александр Пушкин",
+          "Лев Толстой",
+          "Ганс Христиан Андерсен"
+        ],
+        answer: 0,
+        fact: "В Гатчине (1929–1934) к Ивану Сергеевичу часто приезжали писатели Виталий Бианки, Вячеслав Шишков и Константин Федин, а ещё раньше он подружился с Михаилом Пришвиным."
+      },
+      {
+        rubric: "🏡 Домик в Карачарове",
+        q: "Где в 2008 году открыли дом-музей И.С. Соколова-Микитова, бережно перевезённый из деревни Кислово?",
+        options: [
+          "В селе Полднево Смоленской области",
+          "В городе Сочи",
+          "В городе Владивостоке",
+          "В городе Калининграде"
+        ],
+        answer: 0,
+        fact: "В 2008 году в селе Полднево Угранского района Смоленской области открыли дом-музей писателя — в память о человеке, который всю жизнь жил в согласии с природой."
+      }
+    ];
+
+    const LETTERS = ["А", "Б", "В", "Г"];
+
+    let state = {
+      deck: [],
+      index: 0,
+      score: 0,
+      hintsLeft: 3,
+      hintUsedOnCurrent: false,
+      answered: false,
+      soundOn: true
+    };
+
+    let audioCtx = null;
+
+    function playChime(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = type === "ok"
+          ? [523.25, 659.25, 783.99]
+          : type === "win"
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : [349.23, 311.13];
+
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.001, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(item) {
+      const tagged = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      const mixed = shuffleArray(tagged);
+      return {
+        rubric: item.rubric,
+        q: item.q,
+        options: mixed,
+        fact: item.fact
+      };
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz(mode) {
+      const source = mode === "quick" ? shuffleArray(QUESTIONS).slice(0, 10) : QUESTIONS.slice();
+      state.deck = source.map(prepareQuestion);
+      state.index = 0;
+      state.score = 0;
+      state.hintsLeft = 3;
+      state.hintUsedOnCurrent = false;
+      state.answered = false;
+      showScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const cur = state.deck[state.index];
+      const total = state.deck.length;
+      state.answered = false;
+      state.hintUsedOnCurrent = false;
+
+      document.getElementById("qCounter").textContent = "Вопрос " + (state.index + 1) + " из " + total;
+      document.getElementById("rubricBadge").textContent = cur.rubric;
+      document.getElementById("scorePill").textContent = "⭐ " + state.score;
+      document.getElementById("progressFill").style.width = ((state.index / total) * 100) + "%";
+      document.getElementById("questionText").textContent = cur.q;
+
+      const hintBtn = document.getElementById("hintBtn");
+      hintBtn.textContent = "💡 50/50 (" + state.hintsLeft + ")";
+      hintBtn.disabled = state.hintsLeft <= 0;
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box";
+      document.getElementById("nextBtn").style.display = "none";
+
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      cur.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.dataset.idx = String(idx);
+        btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><span>' + opt.text + '</span>';
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function useHint() {
+      if (state.answered || state.hintUsedOnCurrent || state.hintsLeft <= 0) return;
+      const cur = state.deck[state.index];
+      const wrongIndices = [];
+      cur.options.forEach((opt, idx) => {
+        if (!opt.isCorrect) wrongIndices.push(idx);
+      });
+      const toHide = shuffleArray(wrongIndices).slice(0, 2);
+      const buttons = document.querySelectorAll("#optionsGrid .opt-btn");
+      toHide.forEach(idx => {
+        buttons[idx].classList.add("eliminated");
+        buttons[idx].disabled = true;
+      });
+      state.hintsLeft--;
+      state.hintUsedOnCurrent = true;
+      const hintBtn = document.getElementById("hintBtn");
+      hintBtn.textContent = "💡 50/50 (" + state.hintsLeft + ")";
+      hintBtn.disabled = true;
+    }
+
+    function handleAnswer(idx, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+      document.getElementById("hintBtn").disabled = true;
+
+      const cur = state.deck[state.index];
+      const buttons = document.querySelectorAll("#optionsGrid .opt-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      const isRight = cur.options[idx].isCorrect;
+      if (isRight) {
+        state.score++;
+        clickedBtn.classList.add("correct");
+        playChime("ok");
+      } else {
+        clickedBtn.classList.add("wrong");
+        cur.options.forEach((opt, i) => {
+          if (opt.isCorrect) buttons[i].classList.add("correct");
+        });
+        playChime("warn");
+      }
+
+      document.getElementById("scorePill").textContent = "⭐ " + state.score;
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box show " + (isRight ? "ok" : "warn");
+      document.getElementById("feedbackHead").textContent = isRight
+        ? "🌿 Верно! Замечательный ответ!"
+        : "🍂 Почти угадали! Запомним этот интересный факт:";
+      document.getElementById("feedbackFact").textContent = cur.fact;
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = state.index + 1 < state.deck.length
+        ? "Следующий вопрос →"
+        : "Посмотреть результат и грамоту 🏆";
+      nextBtn.style.display = "inline-flex";
+    }
+
+    function getRankInfo(score, total) {
+      const ratio = score / total;
+      if (ratio >= 0.85) {
+        return {
+          stars: "🌿🏆🌿",
+          rank: "Хранитель русского леса",
+          desc: "Превосходно! Вы отлично знаете жизнь, путешествия и добрые книги И.С. Соколова-Микитова."
+        };
+      } else if (ratio >= 0.65) {
+        return {
+          stars: "🌱⭐🌱",
+          rank: "Знаток лесных тропинок",
+          desc: "Очень хороший результат! Лес и добрые сказки Соколова-Микитова открыли вам много секретов."
+        };
+      } else if (ratio >= 0.4) {
+        return {
+          stars: "🍂📖🍂",
+          rank: "Друг природы и книг",
+          desc: "Хорошее начало! Самое время взять в детской библиотеке «Листопадничка» или «Звуки земли»."
+        };
+      } else {
+        return {
+          stars: "🌼🐾🌼",
+          rank: "Юный следопыт",
+          desc: "Спасибо за участие! Сегодня вы узнали много интересного о писателе, который жил в согласии с природой."
+        };
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById("progressFill").style.width = "100%";
+      const total = state.deck.length;
+      const info = getRankInfo(state.score, total);
+
+      document.getElementById("resultStars").textContent = info.stars;
+      document.getElementById("resultRank").textContent = info.rank;
+      document.getElementById("resultScore").textContent = "Результат: " + state.score + " из " + total;
+      document.getElementById("resultDesc").textContent = info.desc;
+
+      showScreen("screenResult");
+      playChime("win");
+      drawDiploma();
+      launchConfetti();
+    }
+
+    function drawLeafCorner(ctx, x, y, scaleX, scaleY) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scaleX, scaleY);
+      ctx.strokeStyle = "#2C6B52";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 96);
+      ctx.quadraticCurveTo(10, 20, 96, 0);
+      ctx.stroke();
+
+      const leaves = [
+        { cx: 28, cy: 52, rx: 18, ry: 8, rot: -0.6, fill: "#3B8263" },
+        { cx: 56, cy: 26, rx: 18, ry: 8, rot: -0.35, fill: "#C5902E" },
+        { cx: 18, cy: 22, rx: 14, ry: 7, rot: 0.7, fill: "#5BA07E" },
+        { cx: 80, cy: 14, rx: 15, ry: 6.5, rot: 0.25, fill: "#2C6B52" }
+      ];
+      leaves.forEach(l => {
+        ctx.save();
+        ctx.translate(l.cx, l.cy);
+        ctx.rotate(l.rot);
+        ctx.fillStyle = l.fill;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, l.rx, l.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function drawDiploma() {
+      const canvas = document.getElementById("diplomaCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const total = state.deck.length || 20;
+      const info = getRankInfo(state.score, total);
+
+      const rawName = (document.getElementById("participantName").value || "").trim();
+      const rawClass = (document.getElementById("participantClass").value || "").trim();
+      const displayName = rawName || "Юный друг природы";
+
+      // Soft botanical cream background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#FCFDF8");
+      bgGrad.addColorStop(0.5, "#F6FAF3");
+      bgGrad.addColorStop(1, "#FDF8EC");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle radial glow
+      const glow = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 740);
+      glow.addColorStop(0, "rgba(255,255,255,0.85)");
+      glow.addColorStop(1, "rgba(30,77,59,0.06)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer & inner frames
+      ctx.strokeStyle = "#1E4D3B";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.strokeStyle = "#C5902E";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(66, 66, W - 132, H - 132);
+
+      // Corner botanical ornaments
+      drawLeafCorner(ctx, 76, 76, 1, 1);
+      drawLeafCorner(ctx, W - 76, 76, -1, 1);
+      drawLeafCorner(ctx, 76, H - 76, 1, -1);
+      drawLeafCorner(ctx, W - 76, H - 76, -1, -1);
+
+      // Top library ribbon
+      ctx.fillStyle = "#1E4D3B";
+      const pillW = 760, pillH = 54, pillX = (W - pillW) / 2, pillY = 108;
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 27);
+      ctx.fill();
+
+      ctx.fillStyle = "#FDF7E6";
+      ctx.font = "700 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("КИМОВСКАЯ ДЕТСКАЯ БИБЛИОТЕКА · 29 МАЯ · 135 ЛЕТ", W / 2, pillY + pillH / 2 + 1);
+
+      // Main heading
+      ctx.fillStyle = "#1E4D3B";
+      ctx.font = "700 84px Georgia, 'Times New Roman', serif";
+      ctx.fillText("ГРАМОТА", W / 2, 245);
+
+      ctx.fillStyle = "#B77F1F";
+      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("НАГРАЖДАЕТСЯ УЧАСТНИК ЛИТЕРАТУРНО-ЭКОЛОГИЧЕСКОЙ ВСТРЕЧИ", W / 2, 316);
+
+      // Name plate
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = "#DFC384";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(220, 360, W - 440, 128, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1A3D2F";
+      const nameSize = displayName.length > 26 ? 44 : 56;
+      ctx.font = "700 " + nameSize + "px Georgia, 'Times New Roman', serif";
+      ctx.fillText(displayName, W / 2, rawClass ? 410 : 426);
+
+      if (rawClass) {
+        ctx.fillStyle = "#52695E";
+        ctx.font = "600 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(rawClass, W / 2, 460);
+      }
+
+      // Event title
+      ctx.fillStyle = "#1E4D3B";
+      ctx.font = "italic 700 42px Georgia, 'Times New Roman', serif";
+      ctx.fillText("«Он жил в согласии с природой»", W / 2, 560);
+
+      ctx.fillStyle = "#486156";
+      ctx.font = "600 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("к 135-летию со дня рождения И.С. Соколова-Микитова", W / 2, 616);
+
+      // Result badge
+      ctx.fillStyle = "#EBF5EE";
+      ctx.strokeStyle = "#2C6B52";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(350, 668, W - 700, 146, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1E4D3B";
+      ctx.font = "700 38px Georgia, 'Times New Roman', serif";
+      ctx.fillText("Звание: " + info.rank, W / 2, 718);
+
+      ctx.fillStyle = "#9C6B14";
+      ctx.font = "800 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("Результат: " + state.score + " из " + total + " верных ответов", W / 2, 774);
+
+      // Golden seal
+      ctx.save();
+      ctx.translate(W - 225, 880);
+      ctx.fillStyle = "#FDF4DE";
+      ctx.strokeStyle = "#C5902E";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 74, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "#1E4D3B";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 60, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#1E4D3B";
+      ctx.font = "700 22px Georgia, serif";
+      ctx.fillText("135 ЛЕТ", 0, -10);
+      ctx.fillStyle = "#9A6B19";
+      ctx.font = "700 16px -apple-system, Arial, sans-serif";
+      ctx.fillText("КИМОВСК", 0, 18);
+      ctx.restore();
+
+      // Footer
+      const today = new Date();
+      const dateStr = today.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#486156";
+      ctx.font = "600 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("Кимовская детская библиотека", 140, 924);
+      ctx.fillStyle = "#6B8076";
+      ctx.font = "500 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("г. Кимовск · " + dateStr, 140, 962);
+    }
+
+    function downloadDiploma() {
+      drawDiploma();
+      const canvas = document.getElementById("diplomaCanvas");
+      const link = document.createElement("a");
+      link.download = "gramota-sokolov-mikitov-135.png";
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#1E4D3B", "#2C6B52", "#C5902E", "#E6B84C", "#65A684", "#D97D54"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 240,
+        r: 5 + Math.random() * 6,
+        dx: (Math.random() - 0.5) * 3,
+        dy: 2.5 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI * 2,
+        drot: (Math.random() - 0.5) * 0.14,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.dx;
+          p.y += p.dy;
+          p.rot += p.drot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.65);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 155) {
+          requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Event bindings
+    document.getElementById("btnFullMode").addEventListener("click", () => startQuiz("full"));
+    document.getElementById("btnQuickMode").addEventListener("click", () => startQuiz("quick"));
+    document.getElementById("hintBtn").addEventListener("click", useHint);
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (state.index + 1 < state.deck.length) {
+        state.index++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+    document.getElementById("participantName").addEventListener("input", drawDiploma);
+    document.getElementById("participantClass").addEventListener("input", drawDiploma);
+    document.getElementById("downloadDiplomaBtn").addEventListener("click", downloadDiploma);
+    document.getElementById("playAgainBtn").addEventListener("click", () => showScreen("screenStart"));
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById("soundIcon").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = state.soundOn ? "Звук вкл." : "Звук выкл.";
+      document.getElementById("soundToggle").setAttribute("aria-pressed", String(state.soundOn));
+    });
+  </script>
+</body>
+</html>
